@@ -152,7 +152,7 @@ img{max-width:100%}
 .hero::before{content:"";position:absolute;inset:auto -80px -180px auto;width:420px;height:420px;border-radius:50%;
   background:radial-gradient(circle,rgba(49,130,246,.10),transparent 66%);pointer-events:none}
 .hero-inner{position:relative;display:grid;grid-template-columns:1.06fr .94fr;gap:56px;
-  padding:84px 0 92px;align-items:center}
+  padding-block:84px 92px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:-.01em;
   color:var(--blue-dark);background:var(--tint);padding:8px 14px;border-radius:999px}
 .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);flex:0 0 auto}
@@ -447,7 +447,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
 
 /* ---------- 13. 반응형 ---------- */
 @media (max-width:1020px){
-  .hero-inner{grid-template-columns:1fr;gap:40px;padding:60px 0 68px}
+  .hero-inner{grid-template-columns:1fr;gap:40px;padding-block:60px 68px}
   .hero-card{max-width:560px}
   .article-grid{grid-template-columns:1fr}
   .qa-layout{grid-template-columns:1fr}
@@ -462,7 +462,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
   :root{--header-h:58px}
   .wrap{padding:0 18px}
   .panel{padding:44px 0 60px}
-  .hero-inner{padding:44px 0 52px}
+  .hero-inner{padding-block:44px 52px}
   .hero-facts{gap:24px;flex-wrap:wrap;padding-top:22px}
   .hero-facts strong{font-size:20px}
   .hero-actions .btn{flex:1 1 auto}
