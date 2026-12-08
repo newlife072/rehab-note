@@ -6,21 +6,29 @@
 <meta name="robots" content="noindex, nofollow">
 <title>390px 확인 (임시)</title>
 <style>
-  body{margin:0;background:#DDE1E6;font-family:sans-serif}
-  .row{display:flex;gap:20px;padding:16px;align-items:flex-start}
-  .col{background:#fff}
-  .cap{font-size:12px;color:#333;padding:4px 2px;font-weight:700}
-  iframe{width:390px;height:1200px;border:0;display:block;background:#fff}
+  html,body{margin:0;height:100%;background:#DDE1E6;font-family:sans-serif}
+  .cap{font-size:12px;color:#333;font-weight:700;padding:6px 8px;background:#DDE1E6}
+  .box{width:390px;margin:0 auto;background:#fff}
+  iframe{width:390px;height:calc(100vh - 28px);border:0;display:block;background:#fff}
 </style>
 </head>
 <body>
-<div class="row">
-  <div class="col"><div class="cap">index.html#saas — 390px</div><iframe src="./index.html#saas" title="index 390"></iframe></div>
-  <div class="col"><div class="cap">cashflow.html — 390px</div><iframe src="./cashflow.html" title="cashflow 390"></iframe></div>
-</div>
-<div class="row">
-  <div class="col"><div class="cap">index.html#top — 390px</div><iframe src="./index.html" title="index top 390"></iframe></div>
-  <div class="col"><div class="cap">cashflow.html#w13 — 390px</div><iframe src="./cashflow.html#w13" title="cashflow w13 390"></iframe></div>
-</div>
+<div class="box"><div class="cap" id="cap">390px</div><iframe id="f" title="390"></iframe></div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var u = p.get('u') || 'index';
+  var h = p.get('hash') || '';
+  var s = p.get('s') || '';
+  var y = parseInt(p.get('y') || '0', 10);
+  var f = document.getElementById('f');
+  document.getElementById('cap').textContent = u + '.html' + (h ? '#' + h : '') + (s ? ' → ' + s : '') + ' — 390px';
+  f.src = './' + u + '.html' + (h ? '#' + h : '');
+  f.onload = function () {
+    var d = f.contentDocument;
+    if (!d) return;
+    if (s) { var el = d.querySelector(s); if (el) { f.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f.contentWindow.scrollY - 8); return; } }
+    if (y) f.contentWindow.scrollTo(0, y);
+  };
+</script>
 </body>
 </html>
