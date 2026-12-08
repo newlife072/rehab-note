@@ -175,6 +175,7 @@ select.in{appearance:none;padding-right:28px;background-repeat:no-repeat;backgro
 #jl .ln-desc input{width:100%;min-width:120px}
 #jl .ln-dr .amt,#jl .ln-cr .amt{width:100%}
 #jl .ln-del{padding-left:4px}
+#tBs,#tIs,#tList{min-width:0}
 #tTb th:nth-child(3),#tTb td:nth-child(3){min-width:190px}
 .chart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   min-height:180px;border:1px dashed var(--line);border-radius:14px;color:var(--ink3);font-size:13.5px;text-align:center;background:var(--soft)}
@@ -560,7 +561,7 @@ dash(){
    <div class="tile"><span>기간 순이익</span><b class="${is.ni<0?'cr':''}">${fmt(is.ni)}</b></div>
    <div class="tile"><span>대차 균형 (${esc(S.to)})</span><b>${Math.round(bs.assets-bs.le)===0?'<span class="pill ok">일치</span>':'<span class="pill bad">차이 '+fmt(bs.assets-bs.le)+'</span>'}</b></div></div>
   <div class="grid2"><div class="card"><h3>월별 수익·비용</h3><div class="row note" style="margin-bottom:8px"><span><svg width="10" height="10" aria-hidden="true"><rect width="10" height="10" fill="#3182F6"/></svg> 수익(매출+영업외)</span><span><svg width="10" height="10" aria-hidden="true"><rect width="10" height="10" fill="#F04452" opacity=".55"/></svg> 비용(원가+판관비+영업외+법인세)</span></div><div class="tw">${svg}</div></div>
-  <div class="card"><h3>최근 전표</h3><div class="tw"><table style="min-width:360px"><thead><tr><th>일자</th><th>적요</th><th class="n">금액</th></tr></thead><tbody>${recent.map(e=>`<tr class="click" data-act="edit" data-id="${esc(e.id)}"><td>${esc(e.date)}-${e.no||''}</td><td>${esc(e.memo)}</td><td class="n">${fmt(e.lines.reduce((s,l)=>s+(l.dr||0),0))}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">전표가 없습니다. [전표 입력]에서 첫 전표를 등록하세요.</td></tr>'}</tbody></table></div></div></div>`},
+  <div class="card"><h3>최근 전표</h3><div class="tw"><table><thead><tr><th>일자</th><th>적요</th><th class="n">금액</th></tr></thead><tbody>${recent.map(e=>`<tr class="click" data-act="edit" data-id="${esc(e.id)}"><td>${esc(e.date)}-${e.no||''}</td><td>${esc(e.memo)}</td><td class="n">${fmt(e.lines.reduce((s,l)=>s+(l.dr||0),0))}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">전표가 없습니다. [전표 입력]에서 첫 전표를 등록하세요.</td></tr>'}</tbody></table></div></div></div>`},
 
 entry(){
   if(!S.draft)S.draft=newDraft();
