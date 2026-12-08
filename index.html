@@ -2166,9 +2166,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
     try {
       var inner = tabbar ? tabbar.querySelector('.tabbar-inner') : null;
       var act = document.querySelector('.tab[aria-selected="true"]');
-      if (inner && act) {
-        var r = act.getBoundingClientRect(), ir = inner.getBoundingClientRect();
-        inner.scrollLeft += (r.left - ir.left) - (inner.clientWidth - r.width) / 2;
+      if (inner && act && window.requestAnimationFrame) {
+        window.requestAnimationFrame(function () {
+          var r = act.getBoundingClientRect(), ir = inner.getBoundingClientRect();
+          inner.scrollLeft += (r.left - ir.left) - (inner.clientWidth - r.width) / 2;
+        });
       }
     } catch (err2) { /* 탭 가로 스크롤 정렬 실패는 무시 */ }
     $$('.panel').forEach(function (p) {
