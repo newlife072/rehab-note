@@ -3,12 +3,18 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://newlife072.github.io/rehab-note/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://newlife072.github.io/rehab-note/og-image.png</image:loc>
       <image:title>회생실무노트 — 기업회생 자가진단 &amp; 회계실무 가이드</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://newlife072.github.io/rehab-note/ledger.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

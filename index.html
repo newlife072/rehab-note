@@ -143,6 +143,27 @@ img{max-width:100%}
 .top-nav{display:flex;gap:4px;margin-left:auto;font-size:14.5px;font-weight:700;color:var(--ink-2)}
 .top-nav button{padding:9px 13px;border-radius:10px;transition:background .15s,color .15s}
 .top-nav button:hover{background:var(--bg);color:var(--ink)}
+.top-nav a.top-nav-link{padding:9px 13px;border-radius:10px;color:var(--blue-dark);font-weight:800;transition:background .15s,color .15s}
+.top-nav a.top-nav-link:hover{background:var(--tint);color:var(--blue-dark)}
+
+/* ---------- 4-2. 무료 도구 배너 ---------- */
+.tool-band{padding:18px 0 6px}
+.tool-card{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;
+  background:linear-gradient(120deg,#EAF3FF 0%,#F6FAFF 58%,#FFFFFF 100%);
+  border:1px solid #D8E9FF;border-radius:var(--r-xl);padding:26px 28px;box-shadow:var(--shadow-card)}
+.tool-card h2{font-size:21px;margin-top:14px;letter-spacing:-.03em}
+.tool-card .tool-desc{margin-top:8px;font-size:14.5px;line-height:1.7;color:var(--ink-2);max-width:640px}
+.tool-card .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tool-card .chip{font-size:12px;font-weight:700;color:var(--blue-ink);background:#fff;
+  border:1px solid #D8E9FF;border-radius:999px;padding:5px 11px;letter-spacing:-.01em}
+.tool-card .btn{flex:0 0 auto}
+@media (max-width:940px){.top-nav a.top-nav-link{display:none}}
+@media (max-width:760px){
+  .tool-band{padding:14px 0 2px}
+  .tool-card{padding:20px 18px;gap:16px;border-radius:var(--r-lg)}
+  .tool-card h2{font-size:18.5px}
+  .tool-card .btn{width:100%}
+}
 .header-cta{margin-left:6px}
 
 /* ---------- 4. 히어로 ---------- */
@@ -506,6 +527,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
       <button type="button" data-goto="notes">실무 노트</button>
       <button type="button" data-goto="qa">익명 Q&amp;A</button>
       <button type="button" data-goto="saas">자금일보 SaaS</button>
+      <a class="top-nav-link" href="./ledger.html">📒 법인 회계장부</a>
     </nav>
     <button type="button" class="btn btn-primary btn-sm header-cta" data-goto="diagnosis">자가진단 시작</button>
   </div>
@@ -548,6 +570,23 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
         </ul>
         <p class="hero-card-foot">결과는 브라우저에서만 계산되며 서버로 전송되지 않습니다. 일반 정보이며 법률 자문이 아닙니다.</p>
       </aside>
+    </div>
+  </section>
+
+  <!-- 무료 도구 : 법인 회계장부 -->
+  <section class="tool-band" aria-labelledby="tool-ledger-title">
+    <div class="wrap">
+      <div class="tool-card">
+        <div>
+          <span class="eyebrow">무료 도구 · 내 PC에만 저장</span>
+          <h2 id="tool-ledger-title">📒 소규모 법인 회계장부</h2>
+          <p class="tool-desc">전표만 입력하면 계정별원장·거래처원장·합계잔액시산표·재무상태표·손익계산서까지 자동으로 만들어집니다. 회사별로 나눠 쓰고, 입력한 장부는 서버가 아니라 내 브라우저에만 저장됩니다.</p>
+          <div class="chips">
+            <span class="chip">일반전표 입력</span><span class="chip">계정별·거래처원장</span><span class="chip">시산표·재무제표</span><span class="chip">채권·채무 현황</span><span class="chip">JSON 백업</span>
+          </div>
+        </div>
+        <a class="btn btn-primary btn-lg" href="./ledger.html">회계장부 열기 →</a>
+      </div>
     </div>
   </section>
 
@@ -865,6 +904,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
         <button type="button" data-goto="notes">실무 노트</button>
         <button type="button" data-goto="qa">익명 Q&amp;A</button>
         <button type="button" data-goto="saas">사전 알림</button>
+        <a href="./ledger.html" style="padding:8px 12px;border-radius:10px">📒 법인 회계장부</a>
       </nav>
     </div>
     <div class="footer-bottom">
