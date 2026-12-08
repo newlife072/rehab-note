@@ -157,12 +157,28 @@ img{max-width:100%}
 .tool-card .chip{font-size:12px;font-weight:700;color:var(--blue-ink);background:#fff;
   border:1px solid #D8E9FF;border-radius:999px;padding:5px 11px;letter-spacing:-.01em}
 .tool-card .btn{flex:0 0 auto}
-@media (max-width:940px){.top-nav a.top-nav-link{display:none}}
+/* 무료 도구 두 장 나란히 */
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tool-grid .tool-card{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px;padding:24px 26px}
+.tool-grid .tool-card h2{font-size:19.5px}
+.tool-grid .tool-card .tool-desc{font-size:14px}
+.tool-grid .tool-card .btn{width:100%}
+.tool-grid .tool-card.is-cash{background:linear-gradient(120deg,#EAF7F1 0%,#F5FBF8 58%,#FFFFFF 100%);border-color:#CFEEDD}
+.tool-grid .tool-card.is-cash .eyebrow{color:var(--green-ink);background:var(--green-bg)}
+.tool-grid .tool-card.is-cash .eyebrow::before{background:var(--green)}
+.tool-grid .tool-card.is-cash .chip{color:var(--green-ink);border-color:#CFEEDD}
+@media (max-width:940px){.top-nav a.top-nav-link{display:none}.tool-grid{grid-template-columns:1fr}}
 @media (max-width:760px){
   .tool-band{padding:14px 0 2px}
   .tool-card{padding:20px 18px;gap:16px;border-radius:var(--r-lg)}
   .tool-card h2{font-size:18.5px}
   .tool-card .btn{width:100%}
+  .tool-grid{grid-template-columns:1fr}
+  .tool-grid .tool-card{padding:20px 18px}
+  .saas-live{padding:20px 18px;gap:16px}
+  .saas-live h3{font-size:18px}
+  .saas-live-cta{width:100%}
+  .saas-live-cta .btn{width:100%}
 }
 .header-cta{margin-left:6px}
 
@@ -448,6 +464,19 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
 .saas-form .sub{font-size:13px;color:var(--ink-3);margin-bottom:16px}
 .saas-form .form-ok{color:var(--green-ink)}
 
+/* 무료 웹버전 바로 열기 */
+.saas-live{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;
+  background:linear-gradient(120deg,#FFFFFF 0%,#F7FBFF 60%,#EFF7FF 100%);border:1px solid #D8E9FF;
+  border-radius:var(--r-xl);padding:26px 28px;margin-bottom:18px;box-shadow:var(--shadow-card)}
+.saas-live h3{font-size:20px;letter-spacing:-.03em;margin-top:12px}
+.saas-live p{margin-top:8px;font-size:14px;color:var(--ink-2);max-width:620px;line-height:1.7}
+.saas-live .live-tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;
+  color:var(--green-ink);background:var(--green-bg);padding:7px 13px;border-radius:999px}
+.saas-live .live-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);flex:0 0 auto}
+.saas-live-cta{display:flex;flex-direction:column;gap:7px;flex:0 0 auto}
+.saas-live-cta .btn{white-space:nowrap}
+.saas-live-cta small{font-size:11.5px;color:var(--ink-3);text-align:center;font-weight:600}
+
 /* 면책 */
 .disclaimer{margin-top:28px;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 24px;background:var(--card);
   font-size:13px;color:var(--ink-3);line-height:1.78;box-shadow:var(--shadow-card)}
@@ -528,6 +557,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
       <button type="button" data-goto="qa">익명 Q&amp;A</button>
       <button type="button" data-goto="saas">자금일보 SaaS</button>
       <a class="top-nav-link" href="./ledger.html">📒 법인 회계장부</a>
+      <a class="top-nav-link" href="./cashflow.html">💸 자금일보</a>
     </nav>
     <button type="button" class="btn btn-primary btn-sm header-cta" data-goto="diagnosis">자가진단 시작</button>
   </div>
@@ -573,19 +603,32 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
     </div>
   </section>
 
-  <!-- 무료 도구 : 법인 회계장부 -->
-  <section class="tool-band" aria-labelledby="tool-ledger-title">
+  <!-- 무료 도구 : 법인 회계장부 + 자금일보 -->
+  <section class="tool-band" aria-label="무료 도구">
     <div class="wrap">
-      <div class="tool-card">
-        <div>
-          <span class="eyebrow">무료 도구 · 내 PC에만 저장</span>
-          <h2 id="tool-ledger-title">📒 소규모 법인 회계장부</h2>
-          <p class="tool-desc">전표만 입력하면 계정별원장·거래처원장·합계잔액시산표·재무상태표·손익계산서까지 자동으로 만들어집니다. 회사별로 나눠 쓰고, 입력한 장부는 서버가 아니라 내 브라우저에만 저장됩니다.</p>
-          <div class="chips">
-            <span class="chip">일반전표 입력</span><span class="chip">계정별·거래처원장</span><span class="chip">시산표·재무제표</span><span class="chip">채권·채무 현황</span><span class="chip">JSON 백업</span>
+      <div class="tool-grid">
+        <div class="tool-card">
+          <div>
+            <span class="eyebrow">무료 도구 · 내 PC에만 저장</span>
+            <h2 id="tool-ledger-title">📒 소규모 법인 회계장부</h2>
+            <p class="tool-desc">전표만 입력하면 계정별원장·거래처원장·합계잔액시산표·재무상태표·손익계산서까지 자동으로 만들어집니다. 회사별로 나눠 쓰고, 입력한 장부는 서버가 아니라 내 브라우저에만 저장됩니다.</p>
+            <div class="chips">
+              <span class="chip">일반전표 입력</span><span class="chip">계정별·거래처원장</span><span class="chip">시산표·재무제표</span><span class="chip">JSON 백업</span>
+            </div>
           </div>
+          <a class="btn btn-primary btn-lg" href="./ledger.html">회계장부 열기 →</a>
         </div>
-        <a class="btn btn-primary btn-lg" href="./ledger.html">회계장부 열기 →</a>
+        <div class="tool-card is-cash">
+          <div>
+            <span class="eyebrow">무료 도구 · 지금 바로 사용</span>
+            <h2 id="tool-cash-title">💸 자금일보 · 13주 현금흐름</h2>
+            <p class="tool-desc">거래내역 엑셀을 올리면 자금일보가 자동으로 만들어지고, 급여·세금·카드·대출 일정을 반영한 13주 현금흐름을 세 시나리오로 보여 줍니다. 잔고가 마이너스로 돌아서는 주를 미리 알려 드려요.</p>
+            <div class="chips">
+              <span class="chip">자금일보 자동 생성</span><span class="chip">13주 현금흐름 3시나리오</span><span class="chip">정기 일정 반영</span><span class="chip">JSON 백업</span>
+            </div>
+          </div>
+          <a class="btn btn-primary btn-lg" href="./cashflow.html">자금일보 열기 →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -603,7 +646,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
         <span class="num">03</span>익명 Q&amp;A
       </button>
       <button type="button" class="tab" role="tab" id="tab-saas" data-tab="saas" aria-selected="false" aria-controls="panel-saas">
-        <span class="num">04</span>자금일보 SaaS 사전알림
+        <span class="num">04</span>자금일보 SaaS
       </button>
     </div>
   </div>
@@ -861,21 +904,33 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
   <!-- PANEL 04 : SaaS -->
   <section class="panel panel-alt" id="panel-saas" role="tabpanel" aria-labelledby="tab-saas" hidden>
     <div class="wrap">
+      <!-- 무료 웹버전 : 지금 바로 사용 -->
+      <div class="saas-live">
+        <div>
+          <span class="live-tag">지금 바로 사용 가능 · 무료</span>
+          <h3>💸 자금일보 · 13주 현금흐름 (무료 웹버전)</h3>
+          <p>거래내역 엑셀을 올리면 일별 자금일보가 만들어지고, 급여·세금·4대보험·카드·대출 일정을 반영한 13주 현금흐름을 <strong>기본 / 매출 -20% / 회수 +30일</strong> 세 시나리오로 보여 드립니다. 설치도 로그인도 없이 브라우저에서 바로 쓰고, 입력한 데이터는 서버가 아니라 내 PC에만 저장됩니다.</p>
+        </div>
+        <div class="saas-live-cta">
+          <a class="btn btn-primary btn-lg" href="./cashflow.html">자금일보 바로 열기 →</a>
+          <small>로그인·결제 없이 무료</small>
+        </div>
+      </div>
+
       <div class="saas">
         <div>
-          <p class="kicker">Coming Soon · Cashflow</p>
-          <h2>엑셀만 올리면<br>자금일보와 13주 현금흐름이</h2>
-          <p>거래내역 엑셀을 올리면 일별 자금일보가 만들어지고, 13주 현금흐름을 세 가지 시나리오로 보여 드려요. 잔고가 마이너스로 돌아서는 주를 미리 알려 드립니다.</p>
+          <p class="kicker">정식 SaaS 준비 중 · Cashflow Cloud</p>
+          <h2>클라우드·팀 공유 정식 버전이<br>출시를 준비하고 있어요</h2>
+          <p>지금의 무료 웹버전은 내 브라우저에만 저장됩니다. 정식 SaaS는 여기에 회사별 클라우드 저장과 팀 공유를 더해, 여러 사람이 같은 자금일보를 보고 이어서 쓰는 버전입니다.</p>
           <ul class="saas-list">
-            <li>기존 거래내역 엑셀 업로드 → 자금일보 자동 생성</li>
-            <li>급여·세금·4대보험·카드·대출 일정 자동 반영</li>
-            <li>13주 현금흐름 시나리오 3종 (기본 / 매출 -20% / 회수 +30일)</li>
-            <li>잔고 마이너스 전환 주 알림</li>
+            <li>회사별 클라우드 저장 · 다른 PC에서도 이어서</li>
+            <li>팀 공유 · 자금 담당자와 같은 자금일보</li>
+            <li>세 가지 시나리오 13주 현금흐름과 잔고 마이너스 전환 주 알림</li>
           </ul>
         </div>
         <div class="saas-form">
-          <h3>사전 알림 신청</h3>
-          <p class="sub">출시 준비가 되면 가장 먼저 안내드립니다.</p>
+          <h3>정식 SaaS 출시 알림 신청</h3>
+          <p class="sub">무료 웹버전은 위에서 바로 쓰시고, 클라우드·팀 공유 버전이 나오면 가장 먼저 안내드립니다.</p>
           <div class="form-err" id="saas-err" role="alert"></div>
           <form id="saas-form" novalidate>
             <div class="form-row">
@@ -910,8 +965,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
         <button type="button" data-goto="diagnosis">1분 자가진단</button>
         <button type="button" data-goto="notes">실무 노트</button>
         <button type="button" data-goto="qa">익명 Q&amp;A</button>
-        <button type="button" data-goto="saas">사전 알림</button>
+        <button type="button" data-goto="saas">자금일보 SaaS</button>
         <a href="./ledger.html" style="padding:8px 12px;border-radius:10px">📒 법인 회계장부</a>
+        <a href="./cashflow.html" style="padding:8px 12px;border-radius:10px">💸 자금일보</a>
       </nav>
     </div>
     <div class="footer-bottom">
@@ -1197,7 +1253,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
     <p>문제는 이 작업이 매주 반복된다는 점이에요. 통장 거래내역 내려받고, 카드·보험·세금 일정 확인하고, 매출채권 회수 예정일을 거래처별로 맞추는 데만 반나절이 걸립니다.</p>
     <p>바쁜 시기엔 이 작업이 밀리고, 밀린 자금일보는 아무도 안 보게 돼요. 위기 신호를 놓치는 이유는 대개 분석 능력이 아니라 <strong>갱신 부담</strong>입니다.</p>
     <p>그래서 준비하고 있는 게 <strong>엑셀 기반 원클릭 자금일보·현금흐름 예측기</strong>예요. 기존 거래내역 엑셀을 그대로 올리면 일별 자금일보가 자동으로 만들어지고, 급여·세금·4대보험·카드·대출 일정이 매달 반영되며, 13주 현금흐름을 세 가지 시나리오로 보여 줍니다. 잔고가 마이너스로 돌아서는 주를 미리 알려 주는 알림도 있어요.</p>
-    <p>출시 전에 사전 알림을 신청해 두시면 먼저 써 보시고 의견을 주실 수 있습니다. 위쪽 <strong>자금일보 SaaS 사전알림</strong> 탭에서 신청하실 수 있어요.</p>
+    <p>지금은 위쪽 <strong>자금일보 SaaS</strong> 탭에서 무료 웹버전을 바로 써 보실 수 있습니다. 클라우드·팀 공유 정식 버전이 나오면, 같은 탭에서 사전 알림을 신청해 두신 분께 가장 먼저 안내드립니다.</p>
 
     <h3>실무 체크포인트</h3>
     <p>해당되는 항목을 눌러 두세요.</p>
