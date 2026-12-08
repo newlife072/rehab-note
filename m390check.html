@@ -22,7 +22,7 @@
   var y = parseInt(p.get('y') || '0', 10);
   var f = document.getElementById('f');
   document.getElementById('cap').textContent = u + '.html' + (h ? '#' + h : '') + (s ? ' → ' + s : '') + ' — 390px';
-  f.src = './' + u + '.html' + (h ? '#' + h : '');
+  f.src = './' + u + '.html?t=' + Date.now() + (h ? '#' + h : '');
   f.onload = function () {
     var d = f.contentDocument;
     if (!d) return;
