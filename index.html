@@ -681,7 +681,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
       <div class="panel-head">
         <p class="kicker">실무 노트</p>
         <h2>법전 대신, 옆자리 선배처럼</h2>
-        <p>신청 전 점검부터 개시재무제표 작성, 그리고 홈플러스 사례로 보는 교훈까지 7편. 어려운 용어는 풀어 쓰고, 조문과 숫자는 필요한 자리에만 넣었습니다. 4·5·6편은 회계실무자가 하루 만에 읽도록 새로 다듬었고, 7편은 2026년 12월 8일 기준 최신 상황까지 반영했어요.</p>
+        <p>신청 전 점검부터 개시재무제표 작성, 그리고 홈플러스 사례로 보는 교훈까지 7편. 12월 18일부터는 회생절차와 회계실무(공시대상법인 기준)를 함께 다루는 16주 시리즈를 매주 금요일 연재합니다. 어려운 용어는 풀어 쓰고, 조문과 숫자는 필요한 자리에만 넣었습니다. 4·5·6편은 회계실무자가 하루 만에 읽도록 새로 다듬었고, 7편은 2026년 12월 8일 기준 최신 상황까지 반영했어요.</p>
       </div>
 
       <div class="article-grid">
@@ -733,6 +733,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
           <span class="card-ex">세일앤리스백, 전단채 돌려막기, 인가 후 공익채권, 늦어진 골든타임. 7조 매출 기업이 인가 뒤에 다시 문을 닫은 10년치 숫자를 회계·자금 실무에 대입해 봤어요.</span>
           <span class="foot"><span>약 13분</span><span class="more">읽기 →</span></span>
         </button>
+        <a class="article-card" href="./note-series-01.html" style="text-decoration:none">
+          <span class="no">SERIES 01 · 회생절차×회계실무 · NEW</span>
+          <span class="card-title">신청 전: 위기 진단과 계속기업 가정 점검</span>
+          <span class="card-ex">회생 신청 여부는 회계팀이 먼저 압니다. 위기 신호 5가지와 신청 판단 흐름, K-IFRS 계속기업 평가 5단계, 감사인 소통 일정과 주석 공시 문안 예시까지.</span>
+          <span class="foot"><span>약 12분 · 16편 시리즈</span><span class="more">읽기 →</span></span>
+        </a>
       </div>
 
       <div class="disclaimer">
@@ -2614,7 +2620,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
     if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
   }
 
-  $$('.article-card').forEach(function (card) {
+  $('.article-card').forEach(function (card) {
+    if (card.tagName === 'A') { return; }
     card.addEventListener('click', function () {
       openArticle(card.getAttribute('data-article'), card.getAttribute('data-title'), card.getAttribute('data-tag'));
     });
