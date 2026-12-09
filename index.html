@@ -1518,8 +1518,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
      action: https://docs.google.com/forms/d/e/<폼ID>/formResponse
      fields: 각 질문의 entry.숫자 */
   var FORM_CFG = {
-    qa:   { action: '', fields: { title: '', body: '' } },
-    saas: { action: '', fields: { email: '' } }
+    qa:   { action: 'https://docs.google.com/forms/d/e/1FAIpQLSevlcHDYarkEklEtjRZrTbEMWhfGNw5hLSWU8bYhu2482ETfQ/formResponse', fields: { title: 'entry.170049653', body: 'entry.1028436837' } },
+    saas: { action: 'https://docs.google.com/forms/d/e/1FAIpQLSevlcHDYarkEklEtjRZrTbEMWhfGNw5hLSWU8bYhu2482ETfQ/formResponse', fields: { email: 'entry.996458663' } }
   };
   function sendForm(cfg, values) {
     if (!cfg.action) { return Promise.reject(new Error('not-configured')); }
