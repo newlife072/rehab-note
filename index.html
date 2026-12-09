@@ -537,6 +537,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
   *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XRP1G4K81M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XRP1G4K81M');</script>
 </head>
 
 <body>
@@ -1525,6 +1528,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
     if (!cfg.action) { return Promise.reject(new Error('not-configured')); }
     var fd = new FormData();
     Object.keys(values).forEach(function (k) { if (cfg.fields[k]) { fd.append(cfg.fields[k], values[k]); } });
+    try { if (window.gtag) { gtag('event', 'generate_lead', { form_name: cfg.fields.email ? 'saas_notify' : 'qa' }); } } catch (e) {}
     return fetch(cfg.action, { method: 'POST', mode: 'no-cors', body: fd });
   }
   var NOT_READY = '온라인 접수를 연결하는 중이에요. 지금은 내용이 저장되지 않으니 잠시 후 다시 이용해 주세요.';
