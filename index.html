@@ -169,7 +169,9 @@ img{max-width:100%}
 .tool-grid .tool-card.is-cash .eyebrow{color:var(--green-ink);background:var(--green-bg)}
 .tool-grid .tool-card.is-cash .eyebrow::before{background:var(--green)}
 .tool-grid .tool-card.is-cash .chip{color:var(--green-ink);border-color:#CFEEDD}
-@media (max-width:940px){.top-nav a.top-nav-link{display:none}.tool-grid{grid-template-columns:1fr}}
+.top-nav button,.top-nav a{white-space:nowrap}
+@media (max-width:1140px){.top-nav a.top-nav-link{display:none}}
+@media (max-width:940px){.tool-grid{grid-template-columns:1fr}}
 @media (max-width:760px){
   .tool-band{padding:14px 0 2px}
   .tool-card{padding:20px 18px;gap:16px;border-radius:var(--r-lg)}
@@ -561,6 +563,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
       <button type="button" data-goto="notes">실무 노트</button>
       <button type="button" data-goto="qa">익명 Q&amp;A</button>
       <button type="button" data-goto="saas">자금일보 SaaS</button>
+      <a class="top-nav-link" href="./cases.html">🔎 회생기업 조회</a>
       <a class="top-nav-link" href="./ledger.html">📒 법인 회계장부</a>
       <a class="top-nav-link" href="./cashflow.html">💸 자금일보</a>
     </nav>
@@ -634,6 +637,14 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
           </div>
           <a class="btn btn-primary btn-lg" href="./cashflow.html">자금일보 열기 →</a>
         </div>
+      </div>
+      <div class="tool-card" style="margin-top:16px">
+        <div>
+          <span class="eyebrow">무료 조회 · 2026년 11월 공고 기준</span>
+          <h2 id="tool-cases-title">🔎 회생기업 조회</h2>
+          <p class="tool-desc">법원이 공고한 법인회생 사건을 회사명·법원·진행 단계로 찾아보세요. 같은 회사로 확인된 곳은 DART 공시 재무도 함께 보여 드려요.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="./cases.html">회생기업 찾아보기 →</a>
       </div>
     </div>
   </section>
@@ -984,6 +995,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff
         <button type="button" data-goto="notes">실무 노트</button>
         <button type="button" data-goto="qa">익명 Q&amp;A</button>
         <button type="button" data-goto="saas">자금일보 SaaS</button>
+        <a href="./cases.html" style="padding:8px 12px;border-radius:10px">🔎 회생기업 조회</a>
         <a href="./ledger.html" style="padding:8px 12px;border-radius:10px">📒 법인 회계장부</a>
         <a href="./cashflow.html" style="padding:8px 12px;border-radius:10px">💸 자금일보</a>
         <a href="./notes.html" style="padding:8px 12px;border-radius:10px">📚 전체 글</a>
