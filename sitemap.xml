@@ -3,12 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://newlife072.github.io/rehab-note/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://newlife072.github.io/rehab-note/og-image.png</image:loc>
-      <image:title>회생실무노트 — 기업회생 자가진단 &amp; 회계실무 가이드</image:title>
+      <image:title>회생실무노트 — 기업회생 회계·자금 실무 노트</image:title>
     </image:image>
   </url>
   <url>
@@ -43,13 +43,13 @@
   </url>
   <url>
     <loc>https://newlife072.github.io/rehab-note/note-02.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://newlife072.github.io/rehab-note/note-03.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -79,13 +79,13 @@
   </url>
   <url>
     <loc>https://newlife072.github.io/rehab-note/notes.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://newlife072.github.io/rehab-note/privacy.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
